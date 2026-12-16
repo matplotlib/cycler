@@ -362,3 +362,37 @@ def test_contains():
 
     assert 'a' in ab
     assert 'b' in ab
+
+
+def test_imul_int_and_empty_repetition_preserves_keys():
+    styles = cycler(color=['red', 'blue'])
+    alias = styles
+    styles *= 2
+    assert styles is alias
+    assert list(styles) == [
+        {'color': 'red'},
+        {'color': 'blue'},
+        {'color': 'red'},
+        {'color': 'blue'},
+    ]
+    assert styles.keys == {'color'}
+
+    composed = cycler(color=['r', 'b']) + cycler(lw=[1, 2])
+    zeroed = composed * 0
+    assert len(zeroed) == 0
+    assert list(zeroed) == []
+    assert zeroed.keys == {'color', 'lw'}
+    assert cycler(zeroed).keys == {'color', 'lw'}
+
+    neg = composed * -3
+    assert len(neg) == 0
+    assert neg.keys == {'color', 'lw'}
+
+    composed_ref = composed
+    composed *= 0
+    assert composed is composed_ref
+    assert len(composed) == 0
+    assert composed.keys == {'color', 'lw'}
+
+    with pytest.raises(TypeError):
+        styles *= 'invalid'  # type: ignore[operator]
