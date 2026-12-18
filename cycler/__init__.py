@@ -46,6 +46,7 @@ from __future__ import annotations
 from collections.abc import Hashable, Iterable, Generator
 import copy
 from functools import reduce
+from html import escape
 from itertools import product, cycle
 from operator import mul, add
 # Dict, List, Union required for runtime cast calls
@@ -412,11 +413,11 @@ class Cycler(Generic[K, V]):
         output = "<table>"
         sorted_keys = sorted(self.keys, key=repr)
         for key in sorted_keys:
-            output += f"<th>{key!r}</th>"
+            output += f"<th>{escape(repr(key), quote=False)}</th>"
         for d in iter(self):
             output += "<tr>"
             for k in sorted_keys:
-                output += f"<td>{d[k]!r}</td>"
+                output += f"<td>{escape(repr(d[k]), quote=False)}</td>"
             output += "</tr>"
         output += "</table>"
         return output
