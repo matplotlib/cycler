@@ -47,6 +47,9 @@ version = {attr = "cycler.__version__"}
 [tool.setuptools.package-data]
 cycler = ["py.typed"]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [build-system]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
