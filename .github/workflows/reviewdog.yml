@@ -25,7 +25,7 @@ jobs:
       - name: Set up Python 3
         uses: actions/setup-python@v7
         with:
-          python-version: 3.9
+          python-version: "3.x"
 
       - name: Install flake8
         run: pip3 install flake8
@@ -54,7 +54,8 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: 3.9
+          # Oldest supported Python, so mypy checks against the minimum version.
+          python-version: "3.11"
 
       - name: Set up reviewdog
         uses: reviewdog/action-setup@v1
