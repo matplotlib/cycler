@@ -362,3 +362,12 @@ def test_contains():
 
     assert 'a' in ab
     assert 'b' in ab
+
+
+def test_html_repr_preserves_literal_labels():
+    c = cycler("A&B", ["<low>", "x & y"])
+    assert c._repr_html_() == (
+        "<table><th>'A&amp;B'</th>"
+        "<tr><td>'&lt;low&gt;'</td></tr>"
+        "<tr><td>'x &amp; y'</td></tr></table>"
+    )
