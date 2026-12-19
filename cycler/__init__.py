@@ -400,6 +400,8 @@ class Cycler(Generic[K, V]):
     def __repr__(self) -> str:
         op_map = {zip: "+", product: "*"}
         if self._right is None:
+            if isinstance(self._left, Cycler):
+                return repr(self._left)
             lab = self.keys.pop()
             itr = list(v[lab] for v in self)
             return f"cycler({lab!r}, {itr!r})"
