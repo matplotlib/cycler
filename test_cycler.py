@@ -173,6 +173,9 @@ def test_repr():
     assert repr(c * c2) == (
         "(cycler('c', ['r', 'g', 'b']) * cycler('3rd', [0, 1, 2]))")
 
+    assert repr(cycler(c + c2)) == repr(c + c2)
+    assert repr(cycler(c * c2)) == repr(c * c2)
+
     assert (c + c2)._repr_html_() == (
         "<table>"
         "<th>'3rd'</th><th>'c'</th>"
